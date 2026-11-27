@@ -26,7 +26,7 @@ app.use(clerkMiddleware())
 app.get('/', (req, res)=>res.send("API is working"));
 app.use('/api/user', userRouter)
 app.use('/api/parking', parkingRouter)
-app.use('/api/spot', spotRouter)
+app.use('/api/spots', spotRouter)
 app.use('/api/bookings', bookingRouter)
 
 const PORT = process.env.PORT || 3000;
