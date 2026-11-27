@@ -2,12 +2,9 @@ import { assets, cities } from '../assets/assets'
 import React, { useState } from 'react'
 import { useAppContext } from '../conext/AppContext';
 
-
-
-
 const Hero = () => {
 
-    const {navigate, getToken, axios, setSeachedCities}= useAppContext();
+    const {navigate, getToken, axios, setSearchedCities}= useAppContext();
     const [destination, setDestination]= useState("");
     const onSearch = async (e)=>{
         e.preventDefault();
@@ -16,7 +13,7 @@ const Hero = () => {
         await axios.post('/api/user/store-recent-search', {recentSearchedCity: destination}, {headers: {Authorization: `Bearer ${await getToken()}`}});
 
         // add destination to searchedCities max 3 recent seached cities
-        setSeachedCities((prevSearchedCities)=>{
+        setSearchedCities((prevSearchedCities)=>{
             const updatedSearchedCities =[...prevSearchedCities, destination];
             if(updatedSearchedCities.length>3){
                 updatedSearchedCities.shift();
@@ -73,18 +70,6 @@ const Hero = () => {
             </div>
 
             <div className='flex md:flex-col max-md:gap-2 max-md:items-center'>
-                <label htmlFor="spotType">Spot Type</label>
-                <select
-                    id="spotType"
-                    value={spotType}
-                    onChange={(e) => setSpotType(e.target.value)}
-                    className="rounded border border-gray-200 px-3 py-1.5 mt-1.5 text-sm outline-none bg-white"
-                    required>
-                    <option value="" disabled>Select</option>
-                    {spotTypes.map((type) => (
-                        <option value={type} key={type}>{type}</option>
-                    ))}
-                </select>
             </div>
             <button className='flex items-center justify-center gap-1 rounded-md bg-black py-3 px-4 text-white my-auto cursor-pointer max-md:w-full max-md:py-1' >
                 <img src={assets.searchIcon} alt="searchIcon" className='h-7'/>
