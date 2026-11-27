@@ -22,7 +22,7 @@ const Navbar = () => {
     const { openSignIn } = useClerk()
     const location = useLocation()
 
-    const { user, navigate, isOwer, setShowParkingReg } = useAppContext
+    const { user, navigate, isOwer, setShowParkingReg } = useAppContext()
 
     useEffect(() => {
 
