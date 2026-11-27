@@ -17,7 +17,7 @@ export const AppProvider = ({children})=>{
 
     const [isOwner, setIsOwner] =useState(false)
     const [showParkingReg, setShowParkingReg] =useState(false)
-    const [seachedCities, setSeachedCities] =useState([])
+    const [searchedCities, setSearchedCities] =useState([])
     const [spots, setSpots] =useState([])
 
 
@@ -39,7 +39,7 @@ export const AppProvider = ({children})=>{
             await axios.get('/api/user',{headers: {Authorization: `Bearer ${await getToken()}`}})
             if(data.success){
                 setIsOwner(data.role === "parkingOwner");
-                setSeachedCities(data.recentSearchedCities)
+                setSearchedCities(data.recentSearchedCities)
             }else{
                 // retry fetching User Details after 5 seconds
                 setTimeout(()=>{
