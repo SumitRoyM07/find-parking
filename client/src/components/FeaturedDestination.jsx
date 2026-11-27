@@ -1,18 +1,20 @@
 import React from 'react'
-import { spotsDummyData } from '../assets/assets'
+
 import ParkingCard from './ParkingCard'
 import Title from './Title'
 import { useNavigate } from 'react-router-dom'
+import { useAppContext } from '../conext/AppContext'
 
 const FeaturedDestination = () => {
 
-    const navigate = useNavigate()
-    return (
+    const {spots, navigate} =useAppContext();
+    
+    return spots.length>0 && (
         <div className='flex flex-col items-center px-6 md:px-16 lg:px-24 bg-slate-50 py-20'>
             <Title title='Featured Parkings' subTitle='Discover our handpicked selection of exceptional parking spots around the city.'/>
             
             <div className='flex flex-wrap items-center justify-center gap-6 mt-20'>
-                {spotsDummyData.slice(0, 4).map((spot,index) => (
+                {spots.slice(0, 4).map((spot,index) => (
                     <ParkingCard key={spot._id} spot={spot} index={index} />
                 ))}
             </div>

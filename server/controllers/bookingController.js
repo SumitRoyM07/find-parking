@@ -1,56 +1,132 @@
+import transporter from "../configs/nodemailer.js";
 import Booking from "../models/Booking.js";
+import Parking from "../models/Parking.js";
 import Spot from "../models/Spot.js";
 
 
 // Function to check availability of a spot
-const checkAvailability = async ({parkIn, parkOut, spot}) => {
+const checkAvailability = async ({ parkInDate, parkOutDate, spot }) => {
     try {
         const bookings = await Booking.find({
             spot,
-            parkIn: { $lt: parkOut },
-            parkOut: { $gt: parkIn },
-           
+            parkInDate: { $lte: parkInDate },
+            parkOutDate: { $gte: parkOutDate },
+
         });
-        
+
         const isAvailable = bookings.length === 0;
         return isAvailable;
 
     } catch (error) {
-console.error(error.message);
+        console.error(error.message);
     }
 }
 
 // api to check availability of a spot
 // post/api/booking/check-availability
-export const checkSpotAvailability = async (req, res) => {
+export const checkSpotAvailabilityAPI = async (req, res) => {
     try {
-        const { parkIn, parkOut, spot } = req.body;
-        const isAvailable = await checkAvailability({ parkIn, parkOut, spot });
+        const { parkInDate, parkOutDate, spot } = req.body;
+        const isAvailable = await checkAvailability({ parkInDate, parkOutDate, spot });
         res.json({ success: true, isAvailable });
     } catch (error) {
         res.json({ success: false, message: error.message });
-    }   
+    }
 }
 
 // api to create a new booking
 // post/api/booking/create
 export const createBooking = async (req, res) => {
     try {
-const { parkIn, parkOut, spot, vehiclePlate, }= req.body;
-const user = req.user._id;
+        const { spot, parkInDate, parkOutDate, vehiclePlate } = req.body;
+        const user = req.user._id;
 
-// before booking check if the spot is available for the given time range
-    const isAvailable = await checkAvailability({ parkIn, parkOut, spot });
+        // before booking check availability
+        const isAvailable = await checkAvailability({
+            parkInDate,
+            parkOutDate,
+            spot
+        });
+        if (!isAvailable) {
+            return res.json({ success: false, message: "Spot is not available" });
+        }
 
-    if (!isAvailable) {
-        return res.json({ success: false, message: "Spot is not available" });
-    }
+        // get total price for spot
+        const spotData = await Spot.findById(spot).populate('parking');
+        let totalPrice = spotData.pricePerDay;
 
-    // get total price for the booking
-    const spotData = await Spot.findById(spot).populate('parking');
-    let totalHours = (new Date(parkOut) - new Date(parkIn)) / (1000 * 60 * 60);
+        // Calculate totalPrice base on Days
+        const parkIn = new Date(parkInDate)
+        const parkOut = new Date(parkOutDate)
+        const timediff = parkOut.getTime() - parkIn.getTime();
+        const days = Math.ceil(timediff / (1000 * 3600 * 24));
+
+        totalPrice *= days;
+        const booking = await Booking.create({
+            user,
+            spot,
+            parking: spotData.parking._id,
+            parkInDate,
+            parkOutDate,
+            totalPrice,
+            vehiclePlate,
+        })
+
+        const mailOptions = {
+            from: process.env.SENDER_EMAIL,
+            to: req.user.email,
+            subject: 'Parking Booking Details',
+            html: `
+                <h2>Your Booking Details</h2>
+                <p>Dear ${req.user.username},</p>
+                <p>Thank you for your booking! Here are your details:</p>
+                <ul>
+                    <li><strong>Booking ID:</strong> ${booking._id}</li>
+                    <li><strong>Parking Name:</strong> ${spotData.parking.name}</li>
+                    <li><strong>Location:</strong> ${spotData.parking.address}</li>
+                    <li><strong>Date:</strong> ${booking.parkInDate.toDateString()}</li>
+                    <li><strong>Booking Amount:</strong>${process.env.CURRENCY || '₹'} ${booking.totalPrice}</li>
+                </ul>
+                <p>We look forward to welcoming you!</p>
+            `
+        }
+
+        await transporter.sendMail(mailOptions)
+
+        res.json({ success: true, message: "Booking created successfully!" })
 
     } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: "Fail to create Booking!" })
+    }
+};
 
+// API to get all booking for a user
+// get/api/bookings/user
+export const getUserBookings = async (req, res) => {
+    try {
+        const user = req.user._id;
+        const bookings = await Booking.find({ user }).populate("spot parking").sort({ createdAt: -1 })
+        res.json({ success: true, bookings })
+    } catch (error) {
+        res.json({ success: false, message: "Failed to fetch bookings" });
+    }
+}
+
+export const getParkingBookings = async (req, res) => {
+    try {
+        const hotel = await Parking.findOne({ owner: req.auth.userId });
+        if (!parking) {
+            return res.json({ success: false, message: "No Parking found!" });
+        }
+        const bookings = await Booking.find({ parking: parking._id }).populate("spot parking user").sort({ createdAt: -1 });
+        // Total Bookings
+        const totalBookings = bookings.length;
+        // Total Revenue
+        const totalRevenue = bookings.reduce((acc, booking) => acc + booking.totalPrice, 0)
+
+        res.json({ success: true, dashboardData: { totalBookings, totalRevenue, bookings } })
+    } catch (error) {
+        res.json({ success: false, message: "Failed to fetch bookings" })
     }
 }

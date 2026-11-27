@@ -1,56 +1,50 @@
 import User from "../models/User.js";
 import { Webhook } from "svix";
 
+const buildUser = (data) => {
+    const primary = data.email_addresses.find(
+        (e) => e.id === data.primary_email_address_id
+    );
+    return {
+        _id: data.id,
+        email: primary?.email_address,
+        username: [data.first_name, data.last_name].filter(Boolean).join(" ") || "User",
+        image: data.image_url,
+    };
+};
+
 const clerkWebhooks = async (req, res) => {
     try {
-        // create a Svix instance with clerk webhook secret.
-        const whook = new Webhook (process.env.CLERK_WEBHOOK_SECRET)
-        
-        // Getting Headers
-        const headers={
+        const whook = new Webhook(process.env.CLERK_WEBHOOK_SECRET);
+
+        const headers = {
             "svix-id": req.headers["svix-id"],
             "svix-timestamp": req.headers["svix-timestamp"],
             "svix-signature": req.headers["svix-signature"],
         };
-        // Verifying Header
-        await whook.verify(JSON.stringify(req.body), headers)
 
-        // getting data from request body
-        const {data, type} = req.body
+        const evt = whook.verify(req.body.toString("utf8"), headers);
+        const { data, type } = evt;
 
-        const userData ={
-            _id: data.id,
-            email: data.email_addresses[0].email_address,
-            username: data.first_name+" "+data.last_name,
-            image: data.image_url,
-        }
-
-        // Switch Cases for different Event
         switch (type) {
-            case "user.created":{
-                await User.create(userData);
+            case "user.created":
+                await User.create(buildUser(data));
                 break;
-            }
-             
-            case "user.updated":{
-                await User.findByIdAndUpdate(data.id, userData);
+            case "user.updated":
+                await User.findByIdAndUpdate(data.id, buildUser(data));
                 break;
-            }
-
-            case "user.deleted":{
+            case "user.deleted":
                 await User.findByIdAndDelete(data.id);
                 break;
-            }
-
             default:
                 break;
         }
-        res.json({success: true, message: "Webhook Recieved"})
 
+        res.json({ success: true, message: "Webhook Received" });
     } catch (error) {
         console.log(error.message);
-        res.json({ success: false, message: error.message});
+        res.status(400).json({ success: false, message: error.message });
     }
-}
+};
 
 export default clerkWebhooks;

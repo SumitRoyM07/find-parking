@@ -153,7 +153,7 @@ export const spotsDummyData = [
         "__v": 0
     },
     {
-        "_id": "67f76406197ac559e4089b82",
+        "_id": "67f76406197ac559e4089b83",
         "parking": parkingDummyData,
         "spotType": "Truck",
         "pricePerDay": 50,
@@ -164,7 +164,7 @@ export const spotsDummyData = [
         "__v": 0
     },
     {
-        "_id": "67f76406197ac559e4089b82",
+        "_id": "67f76406197ac559e4089b84",
         "parking": parkingDummyData,
         "spotType": "Truck",
         "pricePerDay": 50,
@@ -186,7 +186,7 @@ export const spotsDummyData = [
         "__v": 0
     },
     {
-        "_id": "67f763d8197ac559e4089b7a",
+        "_id": "67f763d8197ac559e4089b7b",
         "parking": parkingDummyData,
         "spotType": "Bike",
         "pricePerDay": 15,
@@ -197,7 +197,7 @@ export const spotsDummyData = [
         "__v": 0
     },
     {
-        "_id": "67f763d8197ac559e4089b7a",
+        "_id": "67f763d8197ac559e4089b7c",
         "parking": parkingDummyData,
         "spotType": "Bike",
         "pricePerDay": 15,
@@ -218,8 +218,8 @@ export const userBookingsDummyData = [
         "user": userDummyData,
         "spot": spotsDummyData[5],
         "parking": parkingDummyData,
-        "parkInTime": "2025-04-28T00:00:00+05:30",
-        "parkOutTime": "2025-04-30T00:00:00+05:30",
+        "parkInDate": "2025-04-28T00:00:00+05:30",
+        "parkOutDate": "2025-04-30T00:00:00+05:30",
         "totalPrice": 30,
         "spotType": "Bike",
         "vehiclePlate": "WB15AB4385",
@@ -235,8 +235,8 @@ export const userBookingsDummyData = [
         "user": userDummyData,
         "spot": spotsDummyData[1],
         "parking": parkingDummyData,
-        "parkInTime": "2025-04-25T00:00:00+05:30",
-        "parkOutTime": "2025-04-26T00:00:00+05:30",
+        "parkInDate": "2025-04-25T00:00:00+05:30",
+        "parkOutDate": "2025-04-26T00:00:00+05:30",
         "totalPrice": 30,
         "spotType": "Car",
         "vehiclePlate": "WB65ND4385",
@@ -252,8 +252,8 @@ export const userBookingsDummyData = [
         "user": userDummyData,
         "spot": spotsDummyData[2],
         "parking": parkingDummyData,
-        "parkInTime": "2025-10-20T16:00:00+05:30",
-        "parkOutTime": "2025-10-28T00:00:00+05:30",
+        "parkInDate": "2025-10-20T16:00:00+05:30",
+        "parkOutDate": "2025-10-28T00:00:00+05:30",
         "totalPrice": 500,
         "spotType": "Truck",
         "vehiclePlate": "WB1JY0085",
@@ -269,8 +269,8 @@ export const userBookingsDummyData = [
         "user": userDummyData,
         "spot": spotsDummyData[2],
         "parking": parkingDummyData,
-        "parkInTime": "2025-10-20T00:00:00+05:30",
-        "parkOutTime": "2025-10-28T00:00:00+05:30",
+        "parkInDate": "2025-10-20T00:00:00+05:30",
+        "parkOutDate": "2025-10-28T00:00:00+05:30",
         "totalPrice": 400,
         "spotType": "Truck",
         "vehiclePlate": "WB1JY0085",

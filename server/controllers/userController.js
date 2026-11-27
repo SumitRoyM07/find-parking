@@ -13,7 +13,7 @@ export const getUserData =async (req, res)=>{
 
 // store user recent searched cities
 
-export const storeRecentSearchedCity = async (req,res)=>{
+export const storeRecentSearchedCities = async (req,res)=>{
     try {
         const {recentSearchedCity} = req.body
         const user= await req.user;

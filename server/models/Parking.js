@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const parkingSchema =new mongoose.parkingSchema({
+const parkingSchema =new mongoose.Schema({
     name: { type: String, required: true},
     address: { type: String, required: true},
     contact: { type: String, required: true},

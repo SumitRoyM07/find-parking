@@ -11,15 +11,19 @@ import Layout from './pages/parkingOwner/Layout';
 import Dashboard from './pages/parkingOwner/Dashboard';
 import AddSpot from './pages/parkingOwner/AddSpot';
 import ListSpot from './pages/parkingOwner/ListSpot';
+import {Toaster} from 'react-hot-toast';
+import { useAppContext } from './conext/AppContext';
 
 const App = () => {
 
   const isOwnerPath = useLocation().pathname.includes("owner");
+  const {showParkingReg}=useAppContext();
 
   return (
     <div>
+      <Toaster />
       {!isOwnerPath && <Navbar />}
-      {false && <ParkingReg />}
+      {showParkingReg && <ParkingReg />}
       <div className='min-h-[70vh]'>
         <Routes>
           <Route path='/' element={<Home />} />

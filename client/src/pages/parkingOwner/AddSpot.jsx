@@ -1,9 +1,13 @@
 import React, { useState } from 'react'
 import Title from '../../components/Title'
 import { assets } from '../../assets/assets'
+import { useAppContext } from '../../conext/AppContext'
+import toast from 'react-hot-toast'
 
 
 const AddSpot = () => {
+
+  const {axios, getToken} =useAppContext()
 
   const [images, setImages]=useState({
     1: null,
@@ -11,11 +15,48 @@ const AddSpot = () => {
   const [inputs,setInputs]=useState({
     spotType: '',
     pricePerDay: 0,
-    totalSpot: 0,
   })
+
+  const [loading, setLoading]= useState(false)
+
+  const onSubmitHandler = async (e)=>{
+    e.preventDefault()
+    // check if all inputs are filled
+    if(!inputs.spotType || !inputs.pricePerDay || !Object.values(images).some(image => image)){
+      toast.error("Please fill in all the details!")
+      return;
+    }
+    setLoading(true);
+    try {
+      const formData = new FormData()
+      formData.append('spotType', inputs.spotType)
+      formData.append('pricePerDay', inputs.pricePerDay)
+      // adding image in formData
+      Object.keys(images).forEach((key)=>{
+        images[key] && formData.append('images[key]')
+      })
+
+      const {data} = await axios.post('/api/spots/', formData, {hearders: {Authorization: `Bearer ${await getToken()}`}})
+
+      if(data.success){
+        toast.success(data.message)
+        setInputs({
+          spotType: '',
+          pricePerDay: 0,
+        })
+        setImages({1: null})
+      }else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    } finally {
+      setLoading(false);
+    }
+  }
   
   return (
-    <form action="">
+    <form onSubmit={onSubmitHandler}>
       <Title align='left' font='outfit' title='Add Spot' subTitle='Fill in the details carefully and accurate spot details, pricing and total spots to enhance the user booking experience.'/>
       {/* Upload Image Area */}
       <p className='text-gray-800 mt-10'>Image</p>
@@ -50,8 +91,8 @@ const AddSpot = () => {
         </div>
       </div>
         
-        <button className='bg-primary text-white px-8 py-2 rounded mt-8 hover:bg-blue-500 cursor-pointer'>
-          Add Spot
+        <button className='bg-primary text-white px-8 py-2 rounded mt-8 hover:bg-blue-500 cursor-pointer' disabled={loading}>
+          {loading ? 'Adding...':'Add Spot'}
         </button>
     </form>
   )
