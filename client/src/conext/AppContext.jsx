@@ -63,7 +63,7 @@ export const AppProvider = ({children})=>{
     },[])
     
     const value={
-        currency, navigate, user, getToken, isOwner, setIsOwner, axios, showParkingReg, setShowParkingReg,seachedCities, setSeachedCities,spots, setSpots,
+        currency, navigate, user, getToken, isOwner, setIsOwner, axios, showParkingReg, setShowParkingReg,searchedCities, setSearchedCities,spots, setSpots,
     }
 
     return(
