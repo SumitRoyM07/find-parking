@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from "react";
 import Title from '../components/Title'
-import { assets, userBookingsDummyData } from '../assets/assets.js'
+import { assets } from '../assets/assets.js'
 import { useAppContext } from '../conext/AppContext.jsx';
 
 const MyBookings = () => {
