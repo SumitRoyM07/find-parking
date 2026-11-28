@@ -22,7 +22,7 @@ const Navbar = () => {
     const { openSignIn } = useClerk()
     const location = useLocation()
 
-    const { user, navigate, isOwer, setShowParkingReg } = useAppContext()
+    const { user, navigate, isOwenr, setShowParkingReg } = useAppContext()
 
     useEffect(() => {
 
@@ -56,8 +56,8 @@ const Navbar = () => {
                     </a>
                 ))}
                 {user && (
-                    <button onClick={() => isOwer ? navigate('/owner') : setShowParkingReg(true)} className={`border px-4 py-1 text-sm font-light rounded-full cursor-pointer ${isScrolled ? 'text-black' : 'text-white'} transition-all`}>
-                        {isOwer ? 'Dashboard' : 'List Your Hotel'}
+                    <button onClick={() => isOwenr ? navigate('/owner') : setShowParkingReg(true)} className={`border px-4 py-1 text-sm font-light rounded-full cursor-pointer ${isScrolled ? 'text-black' : 'text-white'} transition-all`}>
+                        {isOwenr ? 'Dashboard' : 'List Your Parking'}
                     </button>
                 )
                 }
@@ -106,8 +106,8 @@ const Navbar = () => {
                     </a>
                 ))}
 
-                {user && <button onClick={() => isOwer ? navigate('/owner') : setShowParkingReg(true)} className="border px-4 py-1 text-sm font-light rounded-full cursor-pointer transition-all">
-                    {isOwer ? 'Dashboard' : 'List Your Parking'}
+                {user && <button onClick={() => isOwenr ? navigate('/owner') : setShowParkingReg(true)} className="border px-4 py-1 text-sm font-light rounded-full cursor-pointer transition-all">
+                    {isOwenr ? 'Dashboard' : 'List Your Parking'}
                 </button>}
 
                 {!user && <button onClick={openSignIn} className="bg-black text-white px-8 py-2.5 rounded-full transition-all duration-500">
