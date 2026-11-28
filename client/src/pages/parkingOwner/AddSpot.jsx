@@ -33,10 +33,10 @@ const AddSpot = () => {
       formData.append('pricePerDay', inputs.pricePerDay)
       // adding image in formData
       Object.keys(images).forEach((key)=>{
-        images[key] && formData.append('images[key]')
+        images[key] && formData.append('images', images[key])
       })
 
-      const {data} = await axios.post('/api/spots/', formData, {hearders: {Authorization: `Bearer ${await getToken()}`}})
+      const {data} = await axios.post('/api/spots/', formData, {headers: {Authorization: `Bearer ${await getToken()}`}})
 
       if(data.success){
         toast.success(data.message)

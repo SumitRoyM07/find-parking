@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Title from '../../components/Title'
 import { useAppContext } from '../../conext/AppContext'
+import toast from 'react-hot-toast'
 
 const ListRoom = () => {
   const [spots, setSpots] = useState([])
