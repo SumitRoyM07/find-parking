@@ -56,7 +56,7 @@ const ParkingReg = () => {
                 {/* Address */}
                 <div className='w-full mt-4'>
                     <label htmlFor="address" className='font-medium text-gray-500'>
-                        Phone
+                        Address
                     </label>
                     <input id='address' onChange={(e)=> setAddress(e.target.value)} value={address} type="text" placeholder='type here' className='border border-gray-200 rounded w-full px-3 py-2.5 mt-1 outline-indigo-500 font-light' required />
                 </div>
