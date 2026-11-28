@@ -5,7 +5,7 @@ const spotSchema = new mongoose.Schema({
     spotType: { type: String, required: true },
     pricePerDay: { type: Number, required: true },
     images: [{ type: String, required: true }],
-    isAvailable: { type: Boolean, required: true },
+    isAvailable: { type: Boolean, default: true },
 }, { timestamps: true });
 
 

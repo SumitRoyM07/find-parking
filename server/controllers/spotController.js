@@ -6,7 +6,7 @@ import Spot from "../models/Spot.js";
 export const createSpot = async (req, res) => {
     try {
         const { spotType, pricePerDay } = req.body;
-        const parking = await Parking.findOne({ owner: req.auth.userId })
+        const parking = await Parking.findOne({ owner: req.user._id })
 
         if (!parking) return res.json({ success: false, message: "No Parking Spot Found!" })
 
@@ -51,7 +51,7 @@ export const getSpots = async (req, res) => {
 // API to get all spots for a specific parking
 export const getOwnerSpots = async (req, res) => {
     try {
-        const parkingData = await Parking.findOne({ owner: req.auth.userId })
+        const parkingData = await Parking.findOne({ owner: req.user._id })
         const spots = await Spot.find({ parking: parkingData._id.toString() }).populate('parking');
         res.json({ success: true, spots });
     } catch (error) {
