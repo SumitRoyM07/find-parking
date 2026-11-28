@@ -13,8 +13,8 @@ const ParkingReg = () => {
     const [city, setCity] =useState("")
 
     const onSubmitHandler = async (event)=>{
+        event.preventDefault();
         try {
-            event.preventDefault();
             const {data}= await axios.post(`/api/parking/`,{name, contact,address, city}, {headers: {Authorization: `Bearer ${await getToken()}`}})
 
             if(data.success){
