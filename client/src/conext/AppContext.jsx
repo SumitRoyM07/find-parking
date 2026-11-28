@@ -38,6 +38,7 @@ export const AppProvider = ({ children }) => {
             const { data } = await axios.get('/api/user', {
                 headers: { Authorization: `Bearer ${await getToken()}` },
             });
+            console.log("fetchUser response:", data);   // temporary
             if (data.success) {
                 setIsOwner(data.role === "parkingOwner");
                 setSearchedCities(data.recentSearchedCities || []);
