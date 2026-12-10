@@ -6,11 +6,8 @@ import { clerkMiddleware } from "@clerk/express";
 import clerkWebhooks from "./controllers/clerkWebhooks.js";
 import userRouter from "./routes/userRoutes.js";
 import parkingRouter from "./routes/parkingRoutes.js";
-import connectCloudinary from "./configs/cloudinary.js";
 import spotRouter from "./routes/spotRoutes.js";
 import bookingRouter from "./routes/bookingRoutes.js";
-
-connectCloudinary();
 
 const app = express();
 app.use(cors());
