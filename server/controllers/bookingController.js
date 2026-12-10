@@ -115,7 +115,7 @@ export const getUserBookings = async (req, res) => {
 
 export const getParkingBookings = async (req, res) => {
     try {
-        const hotel = await Parking.findOne({ owner: req.auth.userId });
+        const parking = await Parking.findOne({ owner: req.auth.userId });
         if (!parking) {
             return res.json({ success: false, message: "No Parking found!" });
         }
