@@ -10,7 +10,7 @@ const ListRoom = () => {
   // fetch spots of the parking owner
   const fetchSpots = async () => {
     try {
-      const { data } = await axios.get('/api/spots/owner', { hearders: { Authorization: `Bearer ${await getToken()}` } })
+      const { data } = await axios.get('/api/spots/owner', { headers: { Authorization: `Bearer ${await getToken()}` } })
 
       if (data.success) {
         setSpots(data.spots)
@@ -24,12 +24,16 @@ const ListRoom = () => {
 
   // Toggle Availability of the spot
   const toggleAvailability = async (spotId) => {
-    const { data } = await axios.post('/api/spots/toggle-availability', { spotId }, { hearders: { Authorization: `Bearer ${await getToken()}` } })
-    if (data.success) {
-      toast.success(data.message)
-      fetchSpots()
-    } else {
-      toast.error(data.message)
+    try {
+      const { data } = await axios.post('/api/spots/toggle-availability', { spotId }, { headers: { Authorization: `Bearer ${await getToken()}` } })
+      if (data.success) {
+        toast.success(data.message)
+        fetchSpots()
+      } else {
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
     }
   }
 
