@@ -1,33 +1,40 @@
 import React, { useEffect, useState } from "react";
+import toast from 'react-hot-toast'
 import Title from '../components/Title'
 import { assets } from '../assets/assets.js'
 import { useAppContext } from '../conext/AppContext.jsx';
 
+const formatDate = (date) =>
+    new Date(date).toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+    })
+
 const MyBookings = () => {
 
-    const { user, getToken, axios }= useAppContext();
+    const { user, getToken, axios } = useAppContext();
 
     const [bookings, setBookings] = useState([])
 
-    const fetchUserBooking =async ()=>{
+    const fetchUserBooking = async () => {
         try {
-            const {data}= await axios.post('/api/bookings/user', {headers: { Authorization: `Bearer ${await getToken()}`}})
-            if(data.success){
+            const { data } = await axios.get('/api/bookings/user', {
+                headers: { Authorization: `Bearer ${await getToken()}` },
+            })
+            if (data.success) {
                 setBookings(data.bookings)
-                toast.success(data.message)
-        }else{
-          toast.error(data.message)
-        }
+            } else {
+                toast.error(data.message)
+            }
         } catch (error) {
             toast.error(error.message)
         }
     }
 
     useEffect(() => {
-        if(user){
+        if (user) {
             fetchUserBooking()
         }
-      }, [user])
+    }, [user])
 
     return (
         <div className='py-28 md:pb-35 md:pt-32 px-4 md:px-16 lg:px-24 xl:px-32'>
@@ -42,14 +49,14 @@ const MyBookings = () => {
                     <div key={booking._id} className='grid grid-cols-1 md:grid-cols-[3fr_2fr_1fr] w-full border-b border-gray-300 py-6 first:border-t'>
                         {/* Parking Details */}
                         <div className='flex flex-col md:flex-row'>
-                            <img src={booking.spot.images[0]} alt="parking-img" className='min-md:w-44 rounded shadow object-cover' />
+                            <img src={booking.spot?.images?.[0]} alt="parking-img" className='min-md:w-44 rounded shadow object-cover' />
                             <div className='flex flex-col gap-1.5 max-md:mt-3 min-md:ml-4'>
-                                <p className='font-playfair text-2xl'>{booking.parking.name}
-                                    <span className='font-inter text-sm'> ({booking.spot.spotType})</span>
+                                <p className='font-playfair text-2xl'>{booking.parking?.name}
+                                    <span className='font-inter text-sm'> ({booking.spot?.spotType})</span>
                                 </p>
                                 <div className='flex items-center gap-1 text-sm text-gray-500'>
                                     <img src={assets.locationIcon} alt="location-img" />
-                                    <span>{booking.parking.address}</span>
+                                    <span>{booking.parking?.address}</span>
                                 </div>
                                 <div className='flex items-center gap-1 text-sm text-gray-500'>
                                     <img src={assets.calenderIcon} alt="" />
@@ -63,13 +70,13 @@ const MyBookings = () => {
                             <div>
                                 <p>Park-In:</p>
                                 <p className='text-gray-500 text-sm'>
-                                    {new Date(booking.parkInDate).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
+                                    {formatDate(booking.parkInDate)}
                                 </p>
                             </div>
                             <div>
                                 <p>Park-Out:</p>
                                 <p className='text-gray-500 text-sm'>
-                                    {new Date(booking.parkOutDate).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
+                                    {formatDate(booking.parkOutDate)}
                                 </p>
                             </div>
                         </div>
