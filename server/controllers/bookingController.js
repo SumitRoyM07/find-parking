@@ -85,7 +85,7 @@ export const createBooking = async (req, res) => {
                     <li><strong>Parking Name:</strong> ${spotData.parking.name}</li>
                     <li><strong>Location:</strong> ${spotData.parking.address}</li>
                     <li><strong>Date:</strong> ${booking.parkInDate.toDateString()}</li>
-                    <li><strong>Booking Amount:</strong>${process.env.CURRENCY || '₹'} ${booking.totalPrice}</li>
+                    <li><strong>Booking Amount:</strong> ${process.env.CURRENCY || '₹'} ${booking.totalPrice}</li>
                 </ul>
                 <p>We look forward to welcoming you!</p>
             `
