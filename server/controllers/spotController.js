@@ -1,5 +1,4 @@
 import Parking from "../models/Parking.js";
-import { v2 as cloudinary } from "cloudinary";
 import Spot from "../models/Spot.js";
 
 //  API to creat a new spot in a parking
@@ -9,14 +8,13 @@ export const createSpot = async (req, res) => {
         const parking = await Parking.findOne({ owner: req.user._id })
 
         if (!parking) return res.json({ success: false, message: "No Parking Spot Found!" })
-
-        //upload image to cloudinary
-        const uploadedImage = req.files.map(async (file) => {
-            const response = await cloudinary.uploader.upload(file.path);
-            return response.secure_url;
-        });
-        // wait for all uploads to complete
-        const images = await Promise.all(uploadedImage);
+        if (!req.files || req.files.length === 0) {
+            return res.json({ success: false, message: "Image is required" });
+        }
+        // convert uploaded image(s) to base64 so they can be stored in MongoDB
+        const images = req.files.map(
+            (file) => `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
+        );
 
         await Spot.create({
             parking: parking._id,
