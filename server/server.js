@@ -11,19 +11,19 @@ import bookingRouter from "./routes/bookingRoutes.js";
 import { stripeWebhooks } from "./controllers/stripeWebhooks.js";
 
 
-connectDB();
 
 const app = express();
 app.use(cors()); //Enable Cross-Origin Resource Sharing
 
-// API to listen to Stripe Webhooks
-app.post('/api/stripe', express.raw({type: "application/json"}), stripeWebhooks)
 
 // 1. Wait for MongoDB before any route (webhook included)
 app.use(async (req, res, next) => {
     await connectDB();
     next();
 });
+
+// API to listen to Stripe Webhooks
+app.post('/api/stripe', express.raw({type: "application/json"}), stripeWebhooks)
 
 // 2. Webhook: raw body, public, no auth. Must be above express.json()
 app.post("/api/clerk", express.raw({ type: "application/json" }), clerkWebhooks);
