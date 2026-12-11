@@ -1,3 +1,5 @@
+FindParking website= https://findparking-sigma.vercel.app
+
 step-1: open find-parking folder in vs-code
 step-2: open one new terminal
 step-3: in new terminal write following
@@ -26,3 +28,6 @@ CLOUDINARY_API_SECRET=<use-your>
 
 # client/.env
 VITE_CLERK_PUBLISHABLE_KEY=<use-your-key>
+VITE_BACKEND_URL=<use-your-backend-deploy-link> comment
+VITE_BACKEND_URL=http://localhost:3000
+VITE_CURRENCY=₹
