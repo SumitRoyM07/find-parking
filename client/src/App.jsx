@@ -13,6 +13,7 @@ import AddSpot from './pages/parkingOwner/AddSpot';
 import ListSpot from './pages/parkingOwner/ListSpot';
 import {Toaster} from 'react-hot-toast';
 import { useAppContext } from './conext/AppContext';
+import Loader from './components/Loader';
 
 const App = () => {
 
@@ -30,10 +31,12 @@ const App = () => {
           <Route path='/spots' element={<AllSpots />} />
           <Route path='/spots/:id' element={<SpotDetails />} />
           <Route path='/my-bookings' element={<MyBookings />} />
+          <Route path='/loader/:nextUrl' element={<Loader />} />
+          
           <Route path='/owner' element={<Layout />}>
-          <Route index element={<Dashboard />} />
-          <Route path='add-spot' element={<AddSpot />} />
-          <Route path='list-spot' element={<ListSpot />} />
+            <Route index element={<Dashboard />} />
+            <Route path='add-spot' element={<AddSpot />} />
+            <Route path='list-spot' element={<ListSpot />} />
           </Route>
         </Routes>
       </div>
