@@ -15,19 +15,19 @@ step-5: in new terminal write following
 
 # server/.env
 
-MONGODB_URI=mongodb+srv://<your-username>:<your-password>@cluster0.2cugobf.mongodb.net
+MONGODB_URI=mongodb+srv://[your-username]:[your-password]@cluster0.2cugobf.mongodb.net
 
-CLERK_PUBLISHABLE_KEY=<use-your-key>
-CLERK_SECRET_KEY=<use-your-webhook-key>
-CLERK_WEBHOOK_SECRET=<use-your>
+CLERK_PUBLISHABLE_KEY=[use-your-key]
+CLERK_SECRET_KEY=[use-your-webhook-key]
+CLERK_WEBHOOK_SECRET=[use-your]
 
-CLOUDINARY_CLOUD_NAME=<use-your>
-CLOUDINARY_API_KEY=<use-your>
-CLOUDINARY_API_SECRET=<use-your>
+CLOUDINARY_CLOUD_NAME=[use-your]
+CLOUDINARY_API_KEY=[use-your]
+CLOUDINARY_API_SECRET=[use-your]
 
 
 # client/.env
-VITE_CLERK_PUBLISHABLE_KEY=<use-your-key>
-VITE_BACKEND_URL=<use-your-backend-deploy-link> comment
+VITE_CLERK_PUBLISHABLE_KEY=[use-your-key]
+VITE_BACKEND_URL=[use-your-backend-deploy-link] comment
 VITE_BACKEND_URL=http://localhost:3000
 VITE_CURRENCY=₹
