@@ -9,13 +9,11 @@ const checkAvailability = async ({ parkInDate, parkOutDate, spot }) => {
     try {
         const bookings = await Booking.find({
             spot,
-            parkInDate: { $lte: parkInDate },
-            parkOutDate: { $gte: parkOutDate },
-
+            status: { $ne: "cancelled" },
+            parkInDate: { $lt: parkOutDate },
+            parkOutDate: { $gt: parkInDate },
         });
-
-        const isAvailable = bookings.length === 0;
-        return isAvailable;
+        return bookings.length === 0;
 
     } catch (error) {
         console.error(error.message);
@@ -40,6 +38,10 @@ export const createBooking = async (req, res) => {
     try {
         const { spot, parkInDate, parkOutDate, vehiclePlate } = req.body;
         const user = req.user._id;
+
+        if (!(new Date(parkOutDate) > new Date(parkInDate))) {
+            return res.json({ success: false, message: "Invalid dates" });
+        }
 
         // before booking check availability
         const isAvailable = await checkAvailability({
@@ -91,7 +93,11 @@ export const createBooking = async (req, res) => {
             `
         }
 
-        await transporter.sendMail(mailOptions)
+        try {
+            await transporter.sendMail(mailOptions)
+        } catch (error) {
+            console.log("Email error:", error.message)
+        }
 
         res.json({ success: true, message: "Booking created successfully!" })
 
@@ -135,6 +141,10 @@ export const stripePayment = async (req, res) => {
     try {
         const { bookingId } = req.body;
         const booking = await Booking.findById(bookingId);
+
+        if (!booking || booking.user !== req.user._id || booking.isPaid) {
+            return res.json({ success: false, message: "Payment not allowed" });
+        }
         const spotData = await Spot.findById(booking.spot).populate('parking');
         const totalPrice = booking.totalPrice;
         const { origin } = req.headers;
@@ -166,6 +176,6 @@ export const stripePayment = async (req, res) => {
         res.json({ success: true, url: session.url })
 
     } catch (error) {
-        res.json({ success: false, url: session.url })
+        res.json({ success: false, message: error.message })
     }
 }

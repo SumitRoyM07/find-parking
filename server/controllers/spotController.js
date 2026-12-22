@@ -62,7 +62,13 @@ export const getOwnerSpots = async (req, res) => {
 export const toggleSpotAvailability = async (req, res) => {
     try {
         const { spotId } = req.body;
+        const parking = await Parking.findOne({ owner: req.user._id });
         const spotData = await Spot.findById(spotId);
+
+        if (!parking || !spotData || spotData.parking !== parking._id.toString()) {
+            return res.json({ success: false, message: "Not allowed" });
+        }
+
         spotData.isAvailable = !spotData.isAvailable;
         await spotData.save();
         res.json({ success: true, message: "Spot Availability Updated!" })
